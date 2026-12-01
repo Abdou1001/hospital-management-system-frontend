@@ -13,16 +13,18 @@ import {CardData} from "@/types/data";
 
 const StatisticsCards = ({data}: {data: CardData}) => {
     return (
-        <Card key={data.id} className="min-w-0 gap-2 sm:gap-3">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-2.5 pb-1 sm:p-6 sm:pb-1">
-                <CardTitle className="min-w-0 text-[10px] font-bold leading-4 sm:text-sm">{data.name}</CardTitle>
+        <Card
+            key={data.id}
+            className="min-w-0 gap-0 overflow-hidden border-border/80 py-0 shadow-sm transition-shadow hover:shadow-md">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-4 pb-2 sm:p-5 sm:pb-2">
+                <CardTitle className="min-w-0 text-xs font-bold leading-5 sm:text-sm">{data.name}</CardTitle>
                 {/* Icon */}
-                <data.icon className="size-8 shrink-0 rounded-full border-2 border-gray-300 p-1.5 text-muted-foreground sm:size-10 sm:p-2" />
+                <data.icon className="size-9 shrink-0 rounded-full border border-primary/20 bg-primary/5 p-2 text-primary sm:size-10" />
             </CardHeader>
 
             {/* Content */}
-            <CardContent className="p-2.5 pt-1 sm:p-6 sm:pt-1">
-                <div className="mb-1 truncate text-center text-lg font-bold sm:mb-2 sm:text-2xl">
+            <CardContent className="p-4 pt-0 sm:p-5 sm:pt-0">
+                <div className="mb-1 truncate text-center text-2xl font-bold tracking-tight sm:mb-2 sm:text-3xl">
                     <CountUp
                         start={0}
                         end={+data.value}

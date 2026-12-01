@@ -15,7 +15,7 @@ export const adsColumns: ColumnDef<Ad>[] = [
         header: "الصورة",
         cell: ({row}) => (
             <Image
-                src={row.original.image_url ?? "/public/next.svg"}
+                src={row.original.image_url ?? "/hospital_logo.png"}
                 alt="Advertisement"
                 width={70}
                 height={70}
