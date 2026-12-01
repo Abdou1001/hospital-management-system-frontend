@@ -29,7 +29,7 @@ export function UserActions({user}: UserActionsProps) {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="center">
-                <ChangeRoleDialog user={user} />
+                {user.role !== "doctor" && <ChangeRoleDialog user={user} />}
 
                 <DropdownMenuSeparator />
 

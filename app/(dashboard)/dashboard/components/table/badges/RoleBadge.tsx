@@ -7,6 +7,7 @@ const roleMap = {
     admin: "مدير النظام",
     reception: "استقبال",
     user: "مستخدم",
+    doctor: "طبيب",
 };
 
 export function RoleBadge({role}: RoleProps) {
@@ -15,6 +16,7 @@ export function RoleBadge({role}: RoleProps) {
         admin: "MEMBER",
         reception: "default",
         user: "secondary",
+        doctor: "outline",
     } as const;
 
     return <Badge variant={variants[role]}>{roleMap[role]}</Badge>;

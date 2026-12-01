@@ -1,4 +1,4 @@
-export const USER_ROLES = ["admin", "reception", "user"] as const;
+export const USER_ROLES = ["admin", "reception", "user", "doctor"] as const;
 
 export const STATUS = ["active", "inactive"] as const;
 

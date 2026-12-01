@@ -233,7 +233,7 @@ export interface DoctorDepartmentsResponse {
     صلاحيات المستخدم
 ========================================== */
 export interface RoleProps {
-    role: "admin" | "reception" | "user";
+    role: "admin" | "reception" | "user" | "doctor";
 }
 
 /* ============================================================

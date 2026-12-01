@@ -1,7 +1,13 @@
-import {useMutation, useQueryClient} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {toast} from "sonner";
 
-import {changeRoleUsers, changeStatusUsers} from "@/api/user.api";
+import {
+    assignReceptionRole,
+    changeRoleUsers,
+    changeStatusUsers,
+    getReceptionDepartments,
+    updateReceptionDepartments,
+} from "@/api/user.api";
 import {RoleProps} from "@/types/data";
 
 export const useChangeStatusUsers = () => {
@@ -60,3 +66,41 @@ export const useChangeRoleUsers = () => {
         },
     });
 };
+
+export const useReceptionDepartments = (id: number, enabled: boolean) =>
+    useQuery({
+        queryKey: ["users", id, "reception-departments"],
+        queryFn: () => getReceptionDepartments(id),
+        enabled,
+    });
+
+const useReceptionDepartmentMutation = (mutationFn: (values: {id: number; depart_ids: number[]}) => Promise<any>) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn,
+        onSuccess(data, variables) {
+            toast.success(data.message);
+            queryClient.invalidateQueries({queryKey: ["users"]});
+            queryClient.invalidateQueries({
+                queryKey: ["users", variables.id, "reception-departments"],
+            });
+        },
+        onError: (error: any) => {
+            toast.error(
+                error.response?.data?.message ??
+                    "حدث خطأ أثناء تحديث صلاحيات الأقسام",
+            );
+        },
+    });
+};
+
+export const useUpdateReceptionDepartments = () =>
+    useReceptionDepartmentMutation(({id, depart_ids}) =>
+        updateReceptionDepartments(id, depart_ids),
+    );
+
+export const useAssignReceptionRole = () =>
+    useReceptionDepartmentMutation(({id, depart_ids}) =>
+        assignReceptionRole(id, depart_ids),
+    );
