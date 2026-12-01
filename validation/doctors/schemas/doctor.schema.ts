@@ -51,6 +51,8 @@ export const doctorSchema = z.object({
 
     phone_number: z.string().nullable(),
 
+    date_of_birth: z.string().nullable().optional(),
+
     path_image: z.string().nullable(),
 
     notes: z.string().nullable(),
@@ -58,6 +60,12 @@ export const doctorSchema = z.object({
     status: z.enum(STATUS),
 
     consultation_fee: z.number(),
+
+    discount_amount: z.number().optional().default(0),
+
+    is_booking_open: z.boolean().optional(),
+
+    booking_reopen_at: z.string().nullable().optional(),
 
     is_hidden: z.boolean(),
 

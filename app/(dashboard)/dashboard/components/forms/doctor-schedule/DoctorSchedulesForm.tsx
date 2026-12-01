@@ -53,7 +53,7 @@ export default function DoctorSchedulesForm({control, watch, setValue}: Props) {
 
     return (
         <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <CardTitle>أوقات دوام الطبيب</CardTitle>
                     <CardDescription className="mt-2">
@@ -64,6 +64,7 @@ export default function DoctorSchedulesForm({control, watch, setValue}: Props) {
                 <Button
                     type="button"
                     variant="outline"
+                    className="w-full sm:w-auto"
                     onClick={() =>
                         append({
                             schedule_id: null,
@@ -90,12 +91,12 @@ export default function DoctorSchedulesForm({control, watch, setValue}: Props) {
 
                 {fields.map((field, index) => (
                     <Card key={field.id}>
-                        <CardHeader className="flex flex-row items-center justify-between w-full">
+                        <CardHeader className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <CardTitle className="text-base">
                                 فترة دوام رقم {index + 1}
                             </CardTitle>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
                                 <Tooltip>
                                     <TooltipTrigger asChild>
                                         <Button

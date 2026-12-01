@@ -13,6 +13,7 @@ export default function CreateDoctorPage() {
 
     return (
         <DoctorForm
+            mode="create"
             loading={createDoctorMutation.isPending}
             onSubmit={async (
                 values: DoctorFormValues,

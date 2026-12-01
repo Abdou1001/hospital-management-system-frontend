@@ -1,9 +1,10 @@
 "use client";
 
 import {useState} from "react";
-import {useFieldArray, useForm} from "react-hook-form";
+import {useForm, useWatch} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useDepartments} from "@/hooks/departments/useDepartments";
+import {useObjectUrl} from "@/hooks/shared/useObjectUrl";
 import ImageUpload from "@/components/shared/image-upload/image-upload";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
@@ -15,7 +16,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import {Check, ChevronsUpDown} from "lucide-react";
+import {Check, ChevronsUpDown, Eye, EyeOff} from "lucide-react";
 import {Badge} from "@/components/ui/badge";
 import {
     Command,
@@ -42,6 +43,7 @@ import {Checkbox} from "@/components/ui/checkbox";
 import DoctorSchedulesForm from "./doctor-schedule/DoctorSchedulesForm";
 
 interface DoctorFormProps {
+    mode: "create" | "edit";
     loading?: boolean;
     imageUrl?: string;
     defaultValues?: Partial<DoctorFormValues>;
@@ -49,13 +51,17 @@ interface DoctorFormProps {
 }
 
 export default function DoctorForm({
+    mode,
     defaultValues,
     imageUrl,
     onSubmit,
     loading = false,
 }: DoctorFormProps) {
     const [imageFile, setImageFile] = useState<File | null>(null);
-    const preview = imageFile ? URL.createObjectURL(imageFile) : imageUrl;
+    const [step, setStep] = useState(1);
+    const [showPassword, setShowPassword] = useState(false);
+    const objectUrl = useObjectUrl(imageFile);
+    const preview = objectUrl ?? imageUrl;
 
     const {data: departmentsData} = useDepartments({page: 1 });
     const departments = departmentsData?.results ?? [];
@@ -66,12 +72,15 @@ export default function DoctorForm({
             full_name: "",
             email: "",
             phone_number: "",
+            date_of_birth: "",
+            password: "",
             bio: "",
             education: "",
             gender: "ذكر",
             department_ids: [],
             years_exper: 0,
             consultation_fee: 0,
+            discount_amount: 0,
             notes: "",
 
             /* الدوامات*/
@@ -80,49 +89,59 @@ export default function DoctorForm({
         },
     });
 
-    const {fields, append, remove} = useFieldArray({
-        control: form.control,
-        name: "schedules",
-    });
-
     const handleNumberInput = (
         value: string,
         onChange: (value: number | undefined) => void,
     ) => {
-        const numericValue = value.replace(/[^0-9]/g, "");
+        const numericValue = value.replace(/[^0-9.]/g, "");
         onChange(numericValue === "" ? undefined : Number(numericValue));
+    };
+
+    const consultationFee = useWatch({control: form.control, name: "consultation_fee"}) ?? 0;
+    const discountAmount = useWatch({control: form.control, name: "discount_amount"}) ?? 0;
+
+    /** Validates only the active wizard step before moving forward. */
+    const goNext = async () => {
+        const fields = step === 1
+            ? (mode === "create"
+                ? ["full_name", "phone_number", "date_of_birth", "password", "gender"] as const
+                : ["full_name", "phone_number", "date_of_birth", "gender"] as const)
+            : ["bio", "department_ids", "years_exper", "consultation_fee", "discount_amount"] as const;
+        const valid = await form.trigger(fields);
+
+        if (valid && mode === "create" && step === 1 && !form.getValues("password")) {
+            if (!form.getValues("password")) form.setError("password", {message: "كلمة المرور مطلوبة"});
+            return;
+        }
+        if (valid) setStep((current) => Math.min(current + 1, 3));
+    };
+
+    /**
+     * Submits only from the explicit final action, never from native form events
+     * caused by Enter or controls mounted while moving through wizard steps.
+     */
+    const handleFinalSave = () => {
+        if (step !== 3 || loading) return;
+
+        void form.handleSubmit((values) => {
+            onSubmit(values, imageFile ?? undefined);
+        })();
     };
 
     return (
         <Form {...form}>
             <form
-                className="space-y-7"
-                onSubmit={form.handleSubmit(
-                    (values) => onSubmit(values, imageFile ?? undefined),
-                    (errors) => {
-                        console.error("أخطاء التحقق في النموذج:", errors);
-                    },
-                )}>
-                {/* الصورة الشخصية */}
-                <FormField
-                    control={form.control}
-                    name="path_image"
-                    render={({field}) => (
-                        <FormItem>
-                            <FormControl>
-                                <ImageUpload
-                                    value={preview}
-                                    onChange={(file) => {
-                                        setImageFile(file);
-                                        field.onChange(file);
-                                    }}
-                                />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                className="mx-auto w-full max-w-5xl space-y-5 px-1 sm:space-y-7 sm:px-0"
+                onSubmit={(event) => event.preventDefault()}>
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2" aria-label="خطوات النموذج">
+                    {["معلومات الحساب", "معلومات الطبيب والرسوم", "أوقات الدوام"].map((label, index) => (
+                        <div key={label} className={`min-w-0 rounded-lg px-1 py-2 text-center text-xs sm:px-3 sm:text-sm ${step === index + 1 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+                            <span className="block font-semibold">{index + 1}</span><span className="block truncate">{label}</span>
+                        </div>
+                    ))}
+                </div>
 
+                {step === 1 && <>
                 {/* اسم الطبيب */}
                 <FormField
                     control={form.control}
@@ -132,7 +151,7 @@ export default function DoctorForm({
                             <FormLabel>اسم الطبيب</FormLabel>
                             <FormControl>
                                 <Input
-                                    placeholder="مثال: د. أحمد محمد بوزير"
+                                    placeholder="مثال: د. أحمد محمد باوزير"
                                     {...field}
                                 />
                             </FormControl>
@@ -142,7 +161,7 @@ export default function DoctorForm({
                 />
 
                 {/* البريد الإلكتروني ورقم الهاتف */}
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                     <FormField
                         control={form.control}
                         name="email"
@@ -172,12 +191,7 @@ export default function DoctorForm({
                         name="phone_number"
                         render={({field}) => (
                             <FormItem>
-                                <FormLabel>
-                                    رقم الهاتف{" "}
-                                    <span className="text-xs text-gray-600">
-                                        (اختياري)
-                                    </span>
-                                </FormLabel>
+                                <FormLabel>رقم الهاتف <span className="text-destructive">*</span></FormLabel>
                                 <FormControl>
                                     <Input
                                         type="tel"
@@ -191,8 +205,32 @@ export default function DoctorForm({
                         )}
                     />
                 </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    {mode === "create" ? <FormField control={form.control} name="password" render={({field}) => <FormItem><FormLabel>كلمة المرور <span className="text-destructive">*</span></FormLabel><FormControl><div className="relative" dir="ltr"><Input {...field} type={showPassword ? "text" : "password"} className="pl-10" /><Button type="button" variant="ghost" size="icon" className="absolute left-0 top-0 h-8 w-8" aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"} onClick={() => setShowPassword((value) => !value)}>{showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</Button></div></FormControl><FormMessage /></FormItem>} /> : <div className="space-y-2"><FormLabel>كلمة المرور</FormLabel><Input value="••••••••" disabled dir="ltr" aria-label="كلمة المرور غير قابلة للتعديل" /><p className="text-xs text-muted-foreground">لا يمكن تعديل كلمة المرور من هذه الصفحة.</p></div>}
+                    <FormField control={form.control} name="date_of_birth" render={({field}) => <FormItem><FormLabel>تاريخ ميلاد الطبيب <span className="text-destructive">*</span></FormLabel><FormControl><Input type="date" max={new Date().toISOString().slice(0, 10)} {...field} /></FormControl><FormMessage /></FormItem>} />
+                </div>
+                </>}
 
-                {/* نبذة عن الطبيب */}
+                {step === 2 && <>
+                <FormField
+                    control={form.control}
+                    name="path_image"
+                    render={({field}) => (
+                        <FormItem>
+                            <FormLabel>صورة الطبيب</FormLabel>
+                            <FormControl>
+                                <ImageUpload
+                                    value={preview}
+                                    onChange={(file) => {
+                                        setImageFile(file);
+                                        field.onChange(file);
+                                    }}
+                                />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
                 <FormField
                     control={form.control}
                     name="bio"
@@ -235,7 +273,7 @@ export default function DoctorForm({
                 />
 
                 {/* الجنس والأقسام */}
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                     {/* الجنس */}
                     <FormField
                         control={form.control}
@@ -313,7 +351,7 @@ export default function DoctorForm({
                                             </Button>
                                         </FormControl>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-[350px] p-0">
+                                    <PopoverContent className="w-[min(350px,calc(100vw-2rem))] p-0">
                                         <Command>
                                             <CommandInput placeholder="ابحث عن قسم..." />
                                             <CommandEmpty>
@@ -382,15 +420,8 @@ export default function DoctorForm({
                     />
                 </div>
 
-                {/* أوقات دوام الطبيب */}
-                <DoctorSchedulesForm
-                    control={form.control}
-                    watch={form.watch}
-                    setValue={form.setValue}
-                />
-
                 {/* سنوات الخبرة ورسوم الكشف */}
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <FormField
                         control={form.control}
                         name="years_exper"
@@ -442,6 +473,12 @@ export default function DoctorForm({
                             </FormItem>
                         )}
                     />
+                    <FormField control={form.control} name="discount_amount" render={({field}) => (<FormItem><FormLabel>خصم الطبيب</FormLabel><FormControl><Input type="text" inputMode="decimal" value={field.value ?? ""} onChange={(event) => handleNumberInput(event.target.value, field.onChange)} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <div className="rounded-lg border bg-muted/40 p-4 text-sm">
+                    <p>سعر الكشف: {Number(consultationFee).toLocaleString()} ر.ي</p>
+                    <p>الخصم: {Number(discountAmount).toLocaleString()} ر.ي</p>
+                    <p className="mt-1 font-semibold">السعر بعد الخصم: {Math.max(0, Number(consultationFee) - Number(discountAmount)).toLocaleString()} ر.ي</p>
                 </div>
 
                 {/* ملاحظات عامة */}
@@ -466,11 +503,14 @@ export default function DoctorForm({
                         </FormItem>
                     )}
                 />
+                </>}
 
-                {/* زر التسليم */}
-                <Button type="submit" disabled={loading}>
-                    {loading ? "جاري حفظ البيانات..." : "حفظ الطبيب"}
-                </Button>
+                {step === 3 && <DoctorSchedulesForm control={form.control} watch={form.watch} setValue={form.setValue} />}
+
+                <div className="flex flex-col-reverse gap-2 border-t pt-5 sm:flex-row sm:justify-between sm:gap-3">
+                    <Button type="button" variant="outline" className="w-full sm:w-auto" disabled={step === 1 || loading} onClick={() => setStep((current) => current - 1)}>السابق</Button>
+                    {step < 3 ? <Button type="button" className="w-full sm:w-auto" onClick={goNext}>التالي</Button> : <Button type="button" className="w-full sm:w-auto" disabled={loading} onClick={handleFinalSave}>{loading ? "جاري حفظ البيانات..." : mode === "edit" ? "حفظ التعديلات" : "حفظ الطبيب"}</Button>}
+                </div>
             </form>
         </Form>
     );

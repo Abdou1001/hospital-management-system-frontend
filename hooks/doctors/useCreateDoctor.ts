@@ -16,6 +16,9 @@ export function useCreateDoctor() {
             queryClient.invalidateQueries({
                 queryKey: ["doctors"],
             });
+            queryClient.invalidateQueries({
+                queryKey: ["dashboard-statistics"],
+            });
         },
 
         onError: (error: any) => {

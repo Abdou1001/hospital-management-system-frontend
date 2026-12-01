@@ -9,9 +9,9 @@ import {GENDER, STATUS} from "@/types/enums";
 export const doctorScheduleFormSchema = z.object({
     schedule_id: z.number().nullable().optional(),
 
-    day_of_week: z.string(),
+    day_of_week: z.string().min(1, "اليوم مطلوب"),
 
-    shift_type: z.string(),
+    shift_type: z.string().min(1, "الفترة مطلوبة"),
 
     start_time: z
         .string("وقت بداية الدوام مطلوب")
@@ -30,12 +30,15 @@ export const doctorScheduleFormSchema = z.object({
     max_patients: z
         .number("الحد الأقصى للمرضى مطلوب")
         .int("يجب أن يكون عدداً صحيحاً")
-        .min(5, "الحد الأدنى خمسة مرضة")
-        .max(100, "الحد الأقصى غير منطقي"),
+        .min(1, "الحد الأدنى مريض واحد")
+        .max(100, "الحد الأقصى 100 مريض"),
 
     status: z.enum(STATUS),
 
     notes: z.string().optional(),
+}).refine((schedule) => schedule.start_time < schedule.end_time, {
+    message: "وقت البداية يجب أن يسبق وقت النهاية",
+    path: ["end_time"],
 });
 
 /* ============================================================
@@ -47,28 +50,38 @@ export const doctorFormSchema = z.object({
         .string()
         .trim()
         .min(3, "اسم الطبيب يجب أن يكون 3 أحرف على الأقل")
-        .max(100),
+        .max(50),
 
-    bio: z.string("الوصف مطلوب").trim().max(5000),
+    password: z.string().min(6, "كلمة المرور يجب أن تكون 6 أحرف على الأقل").optional(),
 
-    education: z.string().trim().max(255).optional(),
+    date_of_birth: z
+        .string()
+        .min(1, "تاريخ الميلاد مطلوب")
+        .refine((value) => !Number.isNaN(Date.parse(value)), "تاريخ الميلاد غير صالح")
+        .refine((value) => new Date(`${value}T00:00:00`) <= new Date(), "تاريخ الميلاد لا يمكن أن يكون في المستقبل"),
+
+    bio: z.string("الوصف مطلوب").trim().min(10, "الوصف يجب أن يكون 10 أحرف على الأقل").max(5000),
+
+    education: z.string().trim().max(100).optional(),
 
     gender: z.enum(GENDER),
 
     department_ids: z
         .array(z.number())
         .min(1, "اختر قسمًا واحدًا على الأقل")
-        .optional(),
+        ,
 
     email: z
         .union([z.literal(""), z.string().email("البريد الإلكتروني غير صالح")])
         .optional(),
 
-    phone_number: z.string().trim().max(20).optional(),
+    phone_number: z.string().trim().regex(/^7\d{8}$/, "أدخل رقم هاتف يمني يبدأ بـ 7 ويتكون من 9 أرقام"),
 
-    years_exper: z.number().min(0).optional(),
+    years_exper: z.number().min(0).max(60),
 
-    consultation_fee: z.number().min(1000).max(50000),
+    consultation_fee: z.number().finite().min(0, "سعر الكشف غير صالح"),
+
+    discount_amount: z.number().finite().min(0, "الخصم غير صالح"),
 
     notes: z.string().optional(),
 
@@ -79,6 +92,12 @@ export const doctorFormSchema = z.object({
     =============================== */
 
     schedules: z.array(doctorScheduleFormSchema),
-});
+}).refine((values) => values.discount_amount <= values.consultation_fee, {
+    message: "قيمة الخصم لا يمكن أن تتجاوز سعر الكشف",
+    path: ["discount_amount"],
+}).refine((values) => {
+    const periods = values.schedules.map((item) => `${item.day_of_week}-${item.shift_type}-${item.start_time}-${item.end_time}`);
+    return new Set(periods).size === periods.length;
+}, {message: "لا يمكن تكرار فترة الدوام نفسها", path: ["schedules"]});
 
 export type DoctorFormValues = z.infer<typeof doctorFormSchema>;

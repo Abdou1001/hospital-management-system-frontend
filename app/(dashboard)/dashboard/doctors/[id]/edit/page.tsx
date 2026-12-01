@@ -6,9 +6,7 @@ import DoctorForm from "../../../components/forms/DoctorForm";
 
 import { useOneDoctor } from "@/hooks/doctors/useDoctors";
 import { useUpdateDoctor } from "@/hooks/doctors/useUpdateDoctor";
-
-import { useDoctorSchedule } from "@/hooks/doctorSchedules/useDoctorSchedule";
-import { useDepartmentsByDoctor } from "@/hooks/doctor-departments/useDepartmentsByDoctor";
+import {toLocalYemenPhone} from "@/lib/phone";
 
 import DoctorFormSkeleton from "./DoctorFormSkeleton";
 
@@ -27,26 +25,6 @@ export default function EditDoctorPage() {
 
 
     /* ==========================================
-       جلب أقسام الطبيب
-    ========================================== */
-
-    const {
-        data: doctorDepartments,
-        isLoading: doctorDepartmentsLoading,
-    } = useDepartmentsByDoctor(doctorId);
-
-
-    /* ==========================================
-       جلب أوقات دوام الطبيب
-    ========================================== */
-
-    const {
-        data: doctorSchedule,
-        isLoading: doctorScheduleLoading,
-    } = useDoctorSchedule(doctorId);
-
-
-    /* ==========================================
        Mutation واحدة فقط للتعديل
     ========================================== */
 
@@ -59,9 +37,7 @@ export default function EditDoctorPage() {
     ========================================== */
 
     if (
-        isLoading ||
-        doctorDepartmentsLoading ||
-        doctorScheduleLoading
+        isLoading
     ) {
         return <DoctorFormSkeleton />;
     }
@@ -81,6 +57,7 @@ export default function EditDoctorPage() {
 
     return (
         <DoctorForm
+            mode="edit"
 
             /* ======================================
                Loading أثناء عملية التعديل
@@ -112,7 +89,10 @@ export default function EditDoctorPage() {
                     doctor.email ?? "",
 
                 phone_number:
-                    doctor.phone_number ?? "",
+                    toLocalYemenPhone(doctor.phone_number),
+
+                date_of_birth:
+                    doctor.date_of_birth?.slice(0, 10) ?? "",
 
                 bio:
                     doctor.bio ?? "",
@@ -129,6 +109,9 @@ export default function EditDoctorPage() {
                 consultation_fee:
                     doctor.consultation_fee,
 
+                discount_amount:
+                    doctor.discount_amount ?? 0,
+
                 notes:
                     doctor.notes ?? "",
 
@@ -138,10 +121,9 @@ export default function EditDoctorPage() {
                 ============================== */
 
                 department_ids:
-                    doctorDepartments?.results.map(
-                        (item: any) =>
-                            item.department.depart_id,
-                    ) ?? [],
+                    doctor.doctor_department.map(
+                        (item) => item.department.depart_id,
+                    ),
 
 
                 /* ==============================
@@ -149,8 +131,8 @@ export default function EditDoctorPage() {
                 ============================== */
 
                 schedules:
-                    doctorSchedule?.results.map(
-                        (item: any) => ({
+                    doctor.doctor_schedule.map(
+                        (item) => ({
                             schedule_id:
                                 item.schedule_id,
 
