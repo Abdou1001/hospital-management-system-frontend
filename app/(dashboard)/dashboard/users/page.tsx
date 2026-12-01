@@ -14,7 +14,7 @@ import { USER_FILTERS } from "@/types/filter";
 
 export default function UsersPage() {
 
-    const {filters, setFilters} = useTableFilters(USER_FILTERS);
+    const {filters, setFilters, searchKeyword, setSearchKeyword} = useTableFilters(USER_FILTERS);
 
     const {data, isLoading} = useUsers(filters);
 
@@ -22,7 +22,7 @@ export default function UsersPage() {
         <div className="space-y-6">
             <HeaderSection text="إدارة المستخدمين" />
 
-            <UserToolbar filters={filters} onFiltersChange={setFilters} />
+            <UserToolbar filters={filters} searchKeyword={searchKeyword} onSearchKeywordChange={setSearchKeyword} onFiltersChange={setFilters} />
 
             <DataTable
                 columns={usersColumns}

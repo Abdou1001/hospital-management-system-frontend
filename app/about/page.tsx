@@ -8,8 +8,6 @@ import {
     ShieldCheck,
     Clock,
     Activity,
-    ArrowLeft,
-    LogIn,
 } from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {

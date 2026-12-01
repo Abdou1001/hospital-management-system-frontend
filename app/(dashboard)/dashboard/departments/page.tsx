@@ -16,7 +16,7 @@ export default function DepartmentsPage() {
     /* ===============================
         إدارة الفلاتر
     =============================== */
-    const {filters, setFilters} = useTableFilters(DEPARTMENT_FILTERS);
+    const {filters, setFilters, searchKeyword, setSearchKeyword} = useTableFilters(DEPARTMENT_FILTERS);
 
     /* ===============================
         جلب الأقسام من الـ API
@@ -32,6 +32,8 @@ export default function DepartmentsPage() {
             {/* أدوات البحث والفلاتر */}
             <DepartmentsToolbar
                 filters={filters}
+                searchKeyword={searchKeyword}
+                onSearchKeywordChange={setSearchKeyword}
                 onFiltersChange={setFilters}
             />
 

@@ -8,13 +8,13 @@ import {useDoctors} from "@/hooks/doctors/useDoctors";
 import { doctorsColumns } from "../components/table/columns/doctorColumns";
 
 const DoctorsPage = () => {
-    const {filters, setFilters} = useTableFilters(DOCTOR_FILTERS);
+    const {filters, setFilters, searchKeyword, setSearchKeyword} = useTableFilters(DOCTOR_FILTERS);
     const {data, isLoading} = useDoctors(filters);
 
     return (
-        <div>
-            <HeaderSection text="إدارة لأطباء" />
-            <DoctorToolbar filters={filters} onFiltersChange={setFilters} />
+        <div className="min-w-0 space-y-5">
+            <HeaderSection text="إدارة الأطباء" />
+            <DoctorToolbar filters={filters} searchKeyword={searchKeyword} onSearchKeywordChange={setSearchKeyword} onFiltersChange={setFilters} />
             <DataTable
                 columns={doctorsColumns}
                 data={data?.results ?? []}

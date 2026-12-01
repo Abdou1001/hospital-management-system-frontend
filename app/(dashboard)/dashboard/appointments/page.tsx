@@ -11,25 +11,27 @@ import { DataTable } from "../components/table/DataTable";
 import { appointmentsColumns } from "../components/table/columns/appointmentsColumns";
 
 const AppointmentsPage = () => {
-    const {cardData, isLoading: loading} = useShowCards();
-    const {filters, setFilters} = useTableFilters(APPOINTMENT_FILTERS);
+    const {cardData, isLoading: loading, isError: statisticsError} = useShowCards();
+    const {filters, setFilters, searchKeyword, setSearchKeyword} = useTableFilters(APPOINTMENT_FILTERS);
     const {data, isLoading} = useAppointments(filters);
 
     const cardDataAppointments: CardData[] = cardData.slice(8, 13);
 
     return (
-        <div>
+        <div className="min-w-0">
             <HeaderSection text="إدارة الحجوزات" />
 
             {/* Cards */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 grid-cols-1 gap-x-4 gap-y-2 mb-5">
+            {loading ? <div className="mb-5 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">{Array.from({length: 4}).map((_, index) => <div key={index} className="h-24 animate-pulse rounded-lg bg-muted sm:h-28" />)}</div> : statisticsError ? <div className="mb-5 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-center text-sm text-destructive">تعذر جلب إحصاءات الحجوزات.</div> : <div className="mb-5 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
                 {cardDataAppointments.map((data: CardData) => (
                     <StatisticsCards data={data} key={data.id} />
                 ))}
-            </div>
+            </div>}
 
             <AppointmentToolbar
                 filters={filters}
+                searchKeyword={searchKeyword}
+                onSearchKeywordChange={setSearchKeyword}
                 onFiltersChange={setFilters}
             />
 
