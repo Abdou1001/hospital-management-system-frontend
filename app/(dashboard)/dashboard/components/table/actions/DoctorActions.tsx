@@ -16,6 +16,7 @@ import {ViewDoctorAction} from "../../dialogs/view-doctor-dialog";
 import {EditDoctorAction} from "../../dialogs/edit-doctor-dialog";
 import {ChangeStatusDialog} from "../../dialogs/change-doctor-status-dialog";
 import {HideDoctorDialog} from "../../dialogs/hide-doctor-dialog";
+import {DoctorBookingDialog} from "../../dialogs/doctor-booking-dialog";
 
 interface DoctorActionsProps {
     doctor: Doctor;
@@ -36,6 +37,8 @@ export function DoctorActions({doctor}: DoctorActionsProps) {
                 <EditDoctorAction doctor={doctor} />
 
                 <DropdownMenuSeparator />
+
+                {doctor.is_booking_open !== undefined && <DoctorBookingDialog doctor={doctor} />}
 
                 <ChangeStatusDialog doctor={doctor} />
 

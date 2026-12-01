@@ -138,6 +138,17 @@ export default function DoctorDetailsPage() {
                         value={`${doctor.consultation_fee.toLocaleString()} ريال`}
                     />
 
+                    <InfoItem title="خصم الطبيب" value={`${(doctor.discount_amount ?? 0).toLocaleString()} ريال`} />
+
+                    <InfoItem title="السعر بعد الخصم" value={`${(doctor.consultation_fee - (doctor.discount_amount ?? 0)).toLocaleString()} ريال`} />
+
+                    <InfoItem
+                        title="هل يقبل حجوزات؟"
+                        value={doctor.is_booking_open === undefined ? "غير متاح من API" : doctor.is_booking_open ? "نعم" : doctor.booking_reopen_at ? `لا، حتى ${doctor.booking_reopen_at}` : "لا، مغلق حتى إشعار آخر"}
+                    />
+
+                    <InfoItem title="حالة حساب الطبيب" value="غير متاحة عبر بيانات الطبيب الحالية" />
+
                     <InfoItem
                         title="البريد الإلكتروني"
                         value={doctor.email ?? "-"}
