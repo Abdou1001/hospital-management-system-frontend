@@ -12,26 +12,18 @@ type AuthGuardProps = {
 };
 
 export default function AuthGuard({children, allowedRoles}: AuthGuardProps) {
-    // const router = useRouter();
+    const router = useRouter();
+    const {user} = useAuth();
 
-    // const {user, clearUser} = useAuth();
+    useEffect(() => {
+        if (user && !allowedRoles.includes(user.role)) router.replace("/login");
+    }, [allowedRoles, router, user]);
 
-    // useEffect(() => {
-    //     if (!user) return;
+    if (!user) return <Spinner className="m-auto size-8" />;
 
-    //     if (!allowedRoles.includes(user.role)) {
-    //         clearUser();
-    //         router.replace("/login");
-    //     }
-    // }, [user, allowedRoles, clearUser, router]);
-
-    // if (!user) {
-    //     return <Spinner />;
-    // }
-
-    // if (!allowedRoles.includes(user.role)) {
-    //     return <Spinner  className="w-full"/>;
-    // }
+    if (!allowedRoles.includes(user.role)) {
+        return <Spinner className="m-auto size-8" />;
+    }
 
     return <>{children}</>;
 }

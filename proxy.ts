@@ -11,17 +11,8 @@ export function proxy(request: NextRequest) {
         return NextResponse.redirect(new URL("/login", request.url));
     }
 
-    if (!token) {
-        return NextResponse.next();
-    }
-
-    /* ==========================================
-        المستخدم مسجل دخول وفتح صفحة تسجيل الدخول
-    ========================================== */
-    if (pathname === "/login") {
-        return NextResponse.redirect(new URL("/dashboard", request.url));
-    }
-
+    // Session validity and role are verified by the Backend /auth/me boundary.
+    // Do not redirect /login merely because a stale cookie exists; that loops.
     return NextResponse.next();
 }
 

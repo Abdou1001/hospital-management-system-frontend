@@ -17,12 +17,12 @@ export default function AuthLayout({children}: {children: React.ReactNode}) {
         <AuthProvider>
             <AuthGuard allowedRoles={["admin"]}>
                 <SidebarProvider>
-                    <div dir="rtl" className="flex min-h-screen w-full">
-                        <SidebarTrigger className="block p-2 text-2xl md:hidden" />
+                    <div dir="rtl" className="flex min-h-screen w-full overflow-x-hidden">
+                        <SidebarTrigger className="block shrink-0 p-2 text-2xl md:hidden" />
 
                         <AppSidebar />
 
-                        <main className="flex-1 p-4">{children}</main>
+                        <main className="min-w-0 w-full flex-1 p-3 sm:p-4">{children}</main>
                     </div>
                 </SidebarProvider>
             </AuthGuard>

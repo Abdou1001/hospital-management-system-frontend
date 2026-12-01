@@ -1,6 +1,5 @@
 import {Metadata} from "next";
 import Link from "next/link";
-import AuthProvider from "@/components/providers/AuthProvider";
 
 export const metadata: Metadata = {
     title: "صفحة تسجيل الدخول",
