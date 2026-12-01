@@ -13,9 +13,11 @@ import { UpdateDepartmentSchema } from "@/validation/departments/schemas/update-
 
 export async function getDepartments(
     params?: DepartmentFilters,
+    signal?: AbortSignal,
 ) {
     const {data} = await api.get<DepartmentsResponse>("/departments", {
         params,
+        signal,
     });
     return data;
 }

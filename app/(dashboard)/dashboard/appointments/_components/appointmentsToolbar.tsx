@@ -16,11 +16,15 @@ import {AppointmentFilters} from "@/types/filter";
 
 interface AppointmentToolbarProps {
     filters: AppointmentFilters;
+    searchKeyword: string;
+    onSearchKeywordChange: (value: string) => void;
     onFiltersChange: (values: Partial<AppointmentFilters>) => void;
 }
 
 export function AppointmentToolbar({
     filters,
+    searchKeyword,
+    onSearchKeywordChange,
     onFiltersChange,
 }: AppointmentToolbarProps) {
     return (
@@ -32,12 +36,9 @@ export function AppointmentToolbar({
 
                 <Input
                     placeholder="ابحث باسم المريض أو الطبيب أو رقم الهاتف..."
-                    value={filters.keyword}
+                    value={searchKeyword}
                     onChange={(e) =>
-                        onFiltersChange({
-                            keyword: e.target.value,
-                            page: 1,
-                        })
+                        onSearchKeywordChange(e.target.value)
                     }
                 />
             </div>

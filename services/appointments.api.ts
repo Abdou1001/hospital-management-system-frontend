@@ -16,9 +16,11 @@ export interface AppointmentFilters {
 
 export async function getAppointments(
     params: AppointmentFilters,
+    signal?: AbortSignal,
 ): Promise<AppointmentsResponse> {
     const {data} = await api.get("/appointments", {
         params,
+        signal,
     });
 
     return data;

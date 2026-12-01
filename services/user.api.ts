@@ -25,9 +25,11 @@ export interface GetUsersParams {
 
 export async function getUsers(
     params: GetUsersParams,
+    signal?: AbortSignal,
 ): Promise<UsersResponse> {
     const {data} = await api.get("/users", {
         params,
+        signal,
     });
 
     return data;
@@ -67,5 +69,35 @@ export async function changeRoleUsers(id: number, role: RoleProps["role"]) {
         role,
     });
 
+    return data;
+}
+
+export interface ReceptionDepartmentAssignment {
+    depart_id: number;
+}
+
+export interface ReceptionDepartmentsResponse {
+    status: "success";
+    message: string;
+    results: ReceptionDepartmentAssignment[];
+}
+
+export async function getReceptionDepartments(
+    id: number,
+): Promise<ReceptionDepartmentsResponse> {
+    const {data} = await api.get(`/users/${id}/reception-departments`);
+    return data;
+}
+
+export async function updateReceptionDepartments(id: number, depart_ids: number[]) {
+    const {data} = await api.put(`/users/${id}/reception-departments`, {
+        depart_ids,
+    });
+    return data;
+}
+
+/** Assigns the Reception role and its departments in one backend transaction. */
+export async function assignReceptionRole(id: number, depart_ids: number[]) {
+    const {data} = await api.put(`/users/${id}/reception-role`, {depart_ids});
     return data;
 }

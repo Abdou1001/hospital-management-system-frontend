@@ -9,7 +9,8 @@ import {
 export function useAppointments(params: AppointmentFilters) {
     return useQuery({
         queryKey: ["appointments", params],
-        queryFn: () => getAppointments(params),
+        queryFn: ({signal}) => getAppointments(params, signal),
+        staleTime: 1000 * 15,
     });
 }
 

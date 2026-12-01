@@ -6,6 +6,7 @@ import {DepartmentFilters} from "@/types/filter";
 export function useDepartments(params?: DepartmentFilters) {
     return useQuery({
         queryKey: ["departments", params],
-        queryFn: () => getDepartments(params),
+        queryFn: ({signal}) => getDepartments(params, signal),
+        staleTime: 1000 * 60 * 10,
     });
 }

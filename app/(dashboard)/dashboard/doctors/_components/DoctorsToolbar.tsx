@@ -18,11 +18,15 @@ import {DoctorFilters} from "@/types/filter";
 
 interface DoctorsToolbarProps {
     filters: DoctorFilters;
+    searchKeyword: string;
+    onSearchKeywordChange: (value: string) => void;
     onFiltersChange: (values: Partial<DoctorFilters>) => void;
 }
 
 export default function DoctorsToolbar({
     filters,
+    searchKeyword,
+    onSearchKeywordChange,
     onFiltersChange,
 }: DoctorsToolbarProps) {
     const feeValue =
@@ -37,11 +41,11 @@ export default function DoctorsToolbar({
             : `${filters.min_experience ?? ""}-${filters.max_experience ?? ""}`;
 
     return (
-        <div className="space-y-4 rounded-lg border bg-card p-4">
+        <div className="space-y-4 rounded-lg border bg-card p-3 sm:p-4">
             {/* =========================
                 البحث
             ========================= */}
-            <div className="flex items-end gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
                 <div className="flex-1 space-y-1">
                     <p className="text-xs text-muted-foreground">البحث</p>
 
@@ -50,19 +54,16 @@ export default function DoctorsToolbar({
 
                         <Input
                             placeholder="ابحث باسم الطبيب..."
-                            value={filters.keyword}
+                            value={searchKeyword}
                             onChange={(e) =>
-                                onFiltersChange({
-                                    keyword: e.target.value,
-                                    page: 1,
-                                })
+                                onSearchKeywordChange(e.target.value)
                             }
                             className="pl-10"
                         />
                     </div>
                 </div>
 
-                <Button asChild>
+                <Button asChild className="w-full shrink-0 sm:w-auto">
                     <Link href="/dashboard/doctors/create">إضافة طبيب</Link>
                 </Button>
             </div>
@@ -70,7 +71,7 @@ export default function DoctorsToolbar({
             {/* =========================
                 الفلاتر
             ========================= */}
-            <div className="grid gap-2 grid-cols-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
                 {/* الحالة */}
                 <div className="space-y-1">
                     <p className="text-xs text-muted-foreground">الحالة</p>

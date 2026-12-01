@@ -17,11 +17,15 @@ import {UserFilters} from "@/types/filter";
 
 interface UserToolbarProps {
     filters: UserFilters;
+    searchKeyword: string;
+    onSearchKeywordChange: (value: string) => void;
     onFiltersChange: (values: Partial<UserFilters>) => void;
 }
 
 export default function UserToolbar({
     filters,
+    searchKeyword,
+    onSearchKeywordChange,
     onFiltersChange,
 }: UserToolbarProps) {
     return (
@@ -35,12 +39,9 @@ export default function UserToolbar({
 
                     <Input
                         placeholder="ابحث بالاسم أو البريد أو رقم الهاتف..."
-                        value={filters.keyword}
+                        value={searchKeyword}
                         onChange={(e) =>
-                            onFiltersChange({
-                                keyword: e.target.value,
-                                page: 1,
-                            })
+                            onSearchKeywordChange(e.target.value)
                         }
                         className="pl-10"
                     />
@@ -72,6 +73,7 @@ export default function UserToolbar({
                                 موظف استقبال
                             </SelectItem>
                             <SelectItem value="user">مستخدم</SelectItem>
+                            <SelectItem value="doctor">طبيب</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>

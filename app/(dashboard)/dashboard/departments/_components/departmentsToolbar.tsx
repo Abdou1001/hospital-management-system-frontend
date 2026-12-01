@@ -18,6 +18,8 @@ import {DepartmentFilters} from "@/types/filter";
 
 interface DepartmentsToolbarProps {
     filters: DepartmentFilters;
+    searchKeyword: string;
+    onSearchKeywordChange: (value: string) => void;
 
     // نفس DoctorToolbar
     onFiltersChange: (values: Partial<DepartmentFilters>) => void;
@@ -25,6 +27,8 @@ interface DepartmentsToolbarProps {
 
 export default function DepartmentsToolbar({
     filters,
+    searchKeyword,
+    onSearchKeywordChange,
     onFiltersChange,
 }: DepartmentsToolbarProps) {
     return (
@@ -43,12 +47,9 @@ export default function DepartmentsToolbar({
 
                         <Input
                             placeholder="ابحث باسم القسم..."
-                            value={filters.keyword}
+                            value={searchKeyword}
                             onChange={(e) =>
-                                onFiltersChange({
-                                    keyword: e.target.value,
-                                    page: 1,
-                                })
+                                onSearchKeywordChange(e.target.value)
                             }
                             className="pl-10"
                         />
