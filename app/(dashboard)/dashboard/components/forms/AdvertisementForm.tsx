@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import {useObjectUrl} from "@/hooks/shared/useObjectUrl";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 
@@ -49,7 +50,8 @@ export default function AdvertisementForm({
     /* ==========================================
         معاينة الصورة
     ========================================== */
-    const preview = imageFile ? URL.createObjectURL(imageFile) : imageUrl;
+    const objectUrl = useObjectUrl(imageFile);
+    const preview = objectUrl ?? imageUrl;
 
     /* ==========================================
         React Hook Form

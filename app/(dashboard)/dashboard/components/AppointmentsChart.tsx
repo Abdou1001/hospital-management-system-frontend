@@ -74,10 +74,10 @@ export default function AppointmentsChart() {
     const growth = statistics?.growth ?? 0;
 
     return (
-        <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-                <div>
-                    <CardTitle>إحصائيات الحجوزات</CardTitle>
+        <Card className="min-w-0">
+            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                    <CardTitle className="text-base sm:text-lg">إحصائيات الحجوزات</CardTitle>
 
                     <CardDescription>
                         عدد الحجوزات خلال آخر {chartData.length} أشهر
@@ -85,7 +85,7 @@ export default function AppointmentsChart() {
                 </div>
 
                 <Select value={year} onValueChange={setYear}>
-                    <SelectTrigger className="w-32">
+                    <SelectTrigger className="w-full sm:w-32">
                         <SelectValue />
                     </SelectTrigger>
 
@@ -100,9 +100,9 @@ export default function AppointmentsChart() {
             </CardHeader>
 
             <CardContent>
-                <ChartContainer
+                {isLoading ? <div className="h-[240px] w-full animate-pulse rounded-md bg-muted sm:h-[320px]" /> : <ChartContainer
                     config={chartConfig}
-                    className="h-[320px] w-full">
+                    className="h-[240px] w-full sm:h-[320px]">
                     <AreaChart data={chartData} accessibilityLayer>
                         <defs>
                             <linearGradient
@@ -148,10 +148,10 @@ export default function AppointmentsChart() {
                             fillOpacity={1}
                         />
                     </AreaChart>
-                </ChartContainer>
+                </ChartContainer>}
             </CardContent>
 
-            <CardFooter className="flex items-center gap-2 text-sm">
+            <CardFooter className="flex items-start gap-2 text-xs sm:items-center sm:text-sm">
                 {growth >= 0 ? (
                     <TrendingUp className="size-4 text-green-600" />
                 ) : (

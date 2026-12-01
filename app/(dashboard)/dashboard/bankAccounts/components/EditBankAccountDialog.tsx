@@ -27,6 +27,7 @@ import {
     CreateBankAccountValues,
 } from "@/validation/bank-accounts/schemas/bank-account.schema";
 import {useUpdateBankAccount} from "@/hooks/bank-accounts/useUpdateBankAccount";
+import {useObjectUrl} from "@/hooks/shared/useObjectUrl";
 
 interface EditBankAccountDialogProps {
     account: BankAccount;
@@ -58,13 +59,11 @@ export default function EditBankAccountDialog({
                 account_number: account.account_number || "",
                 path_image: account.path_image || "",
             });
-            setImageFile(null);
+            queueMicrotask(() => setImageFile(null));
         }
     }, [open, account, form]);
 
-    const preview = imageFile
-        ? URL.createObjectURL(imageFile)
-        : (account.path_image ?? "");
+    const preview = useObjectUrl(imageFile) ?? account.path_image ?? "";
 
     const onSubmit = (values: CreateBankAccountValues) => {
         if (!account.bank_account_id) return;

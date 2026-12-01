@@ -5,5 +5,6 @@ export const useAppointmentsChart = (year: number) => {
     return useQuery({
         queryKey: ["appointments-chart", year],
         queryFn: () => appointmentsChart(year),
+        staleTime: 1000 * 30,
     });
 };

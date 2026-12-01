@@ -34,6 +34,7 @@ import {
 } from "@/validation/bank-accounts/schemas/bank-account.schema";
 import {useBankAccounts} from "@/hooks/bank-accounts/useBankAccounts";
 import {useCreateBankAccount} from "@/hooks/bank-accounts/useCreateBankAccount";
+import {useObjectUrl} from "@/hooks/shared/useObjectUrl";
 
 import BankAccountCard from "./components/BankAccountCard";
 import BankAccountsSkeleton from "./components/BankAccountsSkeleton";
@@ -53,7 +54,7 @@ export default function HospitalBankAccountsPage() {
         },
     });
 
-    const preview = imageFile ? URL.createObjectURL(imageFile) : "";
+    const preview = useObjectUrl(imageFile) ?? "";
 
     const onSubmit = (values: CreateBankAccountValues) => {
         createMutation.mutate(
@@ -225,7 +226,7 @@ export default function HospitalBankAccountsPage() {
                         </CardContent>
                     </Card>
                 ) : (
-                    <div className="grid gap-5 sm:grid-cols-1 grid-cols-2">
+                    <div className="grid grid-cols-1 gap-5">
                         {accounts.map((account) => (
                             <BankAccountCard
                                 key={account.bank_account_id ?? account.name}

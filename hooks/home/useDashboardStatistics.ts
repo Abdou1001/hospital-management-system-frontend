@@ -5,5 +5,6 @@ export const useDashboardStatistics = () => {
     return useQuery({
         queryKey: ["dashboard-statistics"],
         queryFn: statistics,
+        staleTime: 1000 * 30,
     });
 };
