@@ -19,8 +19,8 @@ import {
 } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-    title: "من نحن | مستشفى التعاون",
-    description: "تعرف على مستشفى التعاون ونظام إدارة الخدمات الطبية والحجوزات والأطباء والإعلانات.",
+    title: "من نحن | مستشفى حضرموت الحديث",
+    description: "تعرف على مستشفى حضرموت الحديث ونظام إدارة الخدمات الطبية والحجوزات والأطباء والإعلانات.",
 };
 
 export default function AboutPage() {
@@ -34,7 +34,7 @@ export default function AboutPage() {
                             <Building2 className="size-5" />
                         </div>
                         <div>
-                            <h1 className="text-lg font-bold leading-tight">مستشفى التعاون</h1>
+                            <h1 className="text-lg font-bold leading-tight">مستشفى حضرموت الحديث</h1>
                             <p className="text-xs text-zinc-500">نظام الإدارة والرعاية الصحية</p>
                         </div>
                     </div>
@@ -57,7 +57,7 @@ export default function AboutPage() {
                         <span>رؤية متطورة للرعاية الصحية</span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
-                        نحن مستشفى التعاون
+                        نحن مستشفى حضرموت الحديث
                     </h2>
                     <p className="text-zinc-600 text-base sm:text-lg leading-relaxed">
                         صرح طبي متكامل يهدف إلى تقديم أرقى خدمات الرعاية الصحية عبر بيئة علاجية متطورة وكوادر طبية متميزة، مدعومة بمنظومة رقمية شاملة لإدارة كافة العمليات التشغيلية والخدمات الطبية بكفاءة وسرعة.
@@ -189,7 +189,7 @@ export default function AboutPage() {
                     <div className="space-y-2 text-center">
                         <h3 className="text-2xl font-bold">هدفنا: رعاية طبية ترتقي لتطلعاتكم</h3>
                         <p className="text-zinc-300 text-sm max-w-xl leading-relaxed">
-                            يسخر مستشفى التعاون خبراته الطبية وإمكانياته التقنية لتقديم تجربة علاجية إنسانية مريحة ترتكز على الجودة والاهتمام بكل مراجع.
+                            يسخر مستشفى حضرموت الحديث خبراته الطبية وإمكانياته التقنية لتقديم تجربة علاجية إنسانية مريحة ترتكز على الجودة والاهتمام بكل مراجع.
                         </p>
                     </div>
                 </section>
@@ -198,7 +198,7 @@ export default function AboutPage() {
             {/* Footer */}
             <footer className="border-t border-zinc-200 bg-white py-6">
                 <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-                    <p>© جميع الحقوق محفوظة - مستشفى التعاون</p>
+                    <p>© جميع الحقوق محفوظة - مستشفى حضرموت الحديث</p>
                     <div className="flex items-center gap-4">
                         <Link href="/about" className="hover:text-black font-medium transition-colors">
                             من نحن

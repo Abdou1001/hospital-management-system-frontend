@@ -12,6 +12,12 @@ import {
 } from "@/validation/users/schemas/change-password.schema";
 
 import {UsersResponse} from "@/validation/users/schemas/user.schema";
+import {
+    ReceptionPermissions,
+    ReceptionPermissionsResponse,
+} from "@/validation/users/schemas/reception-permissions.schema";
+
+export type {ReceptionPermissions, ReceptionPermissionsResponse} from "@/validation/users/schemas/reception-permissions.schema";
 
 export interface GetUsersParams {
     page?: number;
@@ -72,32 +78,29 @@ export async function changeRoleUsers(id: number, role: RoleProps["role"]) {
     return data;
 }
 
-export interface ReceptionDepartmentAssignment {
-    depart_id: number;
-}
-
-export interface ReceptionDepartmentsResponse {
-    status: "success";
-    message: string;
-    results: ReceptionDepartmentAssignment[];
-}
-
-export async function getReceptionDepartments(
+export async function getReceptionPermissions(
     id: number,
-): Promise<ReceptionDepartmentsResponse> {
-    const {data} = await api.get(`/users/${id}/reception-departments`);
+): Promise<ReceptionPermissionsResponse> {
+    const {data} = await api.get(`/users/${id}/reception-doctors`);
     return data;
 }
 
-export async function updateReceptionDepartments(id: number, depart_ids: number[]) {
-    const {data} = await api.put(`/users/${id}/reception-departments`, {
-        depart_ids,
+export async function updateReceptionPermissions(
+    id: number,
+    permissions: ReceptionPermissions,
+) {
+    const {data} = await api.put(`/users/${id}/reception-doctors`, permissions);
+    return data;
+}
+
+/** Assigns the Reception role and its appointment permissions atomically. */
+export async function assignReceptionRole(
+    id: number,
+    permissions: ReceptionPermissions,
+) {
+    const {data} = await api.put(`/users/${id}/reception-role`, {
+        doctor_ids: permissions.doctor_ids,
+        can_access_all_appointments: permissions.can_access_all_appointments,
     });
-    return data;
-}
-
-/** Assigns the Reception role and its departments in one backend transaction. */
-export async function assignReceptionRole(id: number, depart_ids: number[]) {
-    const {data} = await api.put(`/users/${id}/reception-role`, {depart_ids});
     return data;
 }

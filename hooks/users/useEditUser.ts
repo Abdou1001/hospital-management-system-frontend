@@ -5,8 +5,9 @@ import {
     assignReceptionRole,
     changeRoleUsers,
     changeStatusUsers,
-    getReceptionDepartments,
-    updateReceptionDepartments,
+    getReceptionPermissions,
+    ReceptionPermissions,
+    updateReceptionPermissions,
 } from "@/api/user.api";
 import {RoleProps} from "@/types/data";
 
@@ -67,40 +68,44 @@ export const useChangeRoleUsers = () => {
     });
 };
 
-export const useReceptionDepartments = (id: number, enabled: boolean) =>
+export const useReceptionPermissions = (id: number, enabled: boolean) =>
     useQuery({
-        queryKey: ["users", id, "reception-departments"],
-        queryFn: () => getReceptionDepartments(id),
+        queryKey: ["users", id, "reception-doctors"],
+        queryFn: () => getReceptionPermissions(id),
         enabled,
     });
 
-const useReceptionDepartmentMutation = (mutationFn: (values: {id: number; depart_ids: number[]}) => Promise<any>) => {
+type ReceptionPermissionVariables = {id: number} & ReceptionPermissions;
+
+const useReceptionPermissionMutation = (
+    mutationFn: (values: ReceptionPermissionVariables) => Promise<any>,
+) => {
     const queryClient = useQueryClient();
 
     return useMutation({
         mutationFn,
         onSuccess(data, variables) {
-            toast.success(data.message);
+            toast.success(data.message ?? "تم تحديث صلاحيات موظف الاستقبال بنجاح");
             queryClient.invalidateQueries({queryKey: ["users"]});
             queryClient.invalidateQueries({
-                queryKey: ["users", variables.id, "reception-departments"],
+                queryKey: ["users", variables.id, "reception-doctors"],
             });
         },
         onError: (error: any) => {
             toast.error(
                 error.response?.data?.message ??
-                    "حدث خطأ أثناء تحديث صلاحيات الأقسام",
+                    "حدث خطأ أثناء تحديث صلاحيات موظف الاستقبال",
             );
         },
     });
 };
 
-export const useUpdateReceptionDepartments = () =>
-    useReceptionDepartmentMutation(({id, depart_ids}) =>
-        updateReceptionDepartments(id, depart_ids),
+export const useUpdateReceptionPermissions = () =>
+    useReceptionPermissionMutation(({id, doctor_ids, can_access_all_appointments}) =>
+        updateReceptionPermissions(id, {doctor_ids, can_access_all_appointments}),
     );
 
 export const useAssignReceptionRole = () =>
-    useReceptionDepartmentMutation(({id, depart_ids}) =>
-        assignReceptionRole(id, depart_ids),
+    useReceptionPermissionMutation(({id, doctor_ids, can_access_all_appointments}) =>
+        assignReceptionRole(id, {doctor_ids, can_access_all_appointments}),
     );

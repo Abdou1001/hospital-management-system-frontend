@@ -19,8 +19,8 @@ import {
 } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-    title: "سياسة الاستخدام | مستشفى التعاون",
-    description: "الشروط العامة وسياسة استخدام نظام مستشفى التعاون لحجز المواعيد والخدمات الطبية.",
+    title: "سياسة الاستخدام | مستشفى حضرموت الحديث",
+    description: "الشروط العامة وسياسة استخدام نظام مستشفى حضرموت الحديث لحجز المواعيد والخدمات الطبية.",
 };
 
 export default function TermsPage() {
@@ -29,7 +29,7 @@ export default function TermsPage() {
             icon: CheckCircle2,
             title: "١. القبول والموافقة العامة",
             content:
-                "باستخدامك لنظام مستشفى التعاون أو الاستفادة من خدماته الإلكترونية، فإنك توافق التام على الالتزام بجميع البنود والإرشادات الموضحة في هذه السياسة، والتي تهدف إلى ضمان سير العمل بأعلى مستويات التنظيم والكفاءة.",
+                "باستخدامك لنظام مستشفى حضرموت الحديث أو الاستفادة من خدماته الإلكترونية، فإنك توافق التام على الالتزام بجميع البنود والإرشادات الموضحة في هذه السياسة، والتي تهدف إلى ضمان سير العمل بأعلى مستويات التنظيم والكفاءة.",
         },
         {
             icon: Calendar,
@@ -59,7 +59,7 @@ export default function TermsPage() {
             icon: HelpCircle,
             title: "٦. التحديثات والتواصل معنا",
             content:
-                "تحتفظ إدارة مستشفى التعاون بالحق في تحديث شروط وسياسة الاستخدام بما يتوافق مع الأنظمة الطبية وتطوير الخدمات. لأي استفسار أو مساعدة، يمكنكم دائماً التوجه لمكتب الاستقبال أو التواصل مع قسم الدعم.",
+                "تحتفظ إدارة مستشفى حضرموت الحديث بالحق في تحديث شروط وسياسة الاستخدام بما يتوافق مع الأنظمة الطبية وتطوير الخدمات. لأي استفسار أو مساعدة، يمكنكم دائماً التوجه لمكتب الاستقبال أو التواصل مع قسم الدعم.",
         },
     ];
 
@@ -73,7 +73,7 @@ export default function TermsPage() {
                             <Building2 className="size-5" />
                         </div>
                         <div>
-                            <h1 className="text-lg font-bold leading-tight">مستشفى التعاون</h1>
+                            <h1 className="text-lg font-bold leading-tight">مستشفى حضرموت الحديث</h1>
                             <p className="text-xs text-zinc-500">نظام الإدارة والرعاية الصحية</p>
                         </div>
                     </div>
@@ -135,7 +135,7 @@ export default function TermsPage() {
                     <div className="space-y-1 text-center sm:text-right">
                         <h3 className="text-lg font-bold">هل لديك أي استفسار حول سياسة الاستخدام؟</h3>
                         <p className="text-zinc-400 text-sm">
-                            فريق مستشفى التعاون مستعد للإجابة على كافة أسئلتكم ومساعدتكم.
+                            فريق مستشفى حضرموت الحديث مستعد للإجابة على كافة أسئلتكم ومساعدتكم.
                         </p>
                     </div>
                     <Link href="/about">
@@ -150,7 +150,7 @@ export default function TermsPage() {
             {/* Footer */}
             <footer className="border-t border-zinc-200 bg-white py-6">
                 <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-                    <p>© جميع الحقوق محفوظة - مستشفى التعاون</p>
+                    <p>© جميع الحقوق محفوظة - مستشفى حضرموت الحديث</p>
                     <div className="flex items-center gap-4">
                         <Link href="/about" className="hover:text-black font-medium transition-colors">
                             من نحن
