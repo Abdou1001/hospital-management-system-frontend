@@ -52,7 +52,12 @@ export const doctorFormSchema = z.object({
         .min(3, "اسم الطبيب يجب أن يكون 3 أحرف على الأقل")
         .max(50),
 
-    password: z.string().min(6, "كلمة المرور يجب أن تكون 6 أحرف على الأقل").optional(),
+    password: z
+        .union([
+            z.literal(""),
+            z.string().min(6, "كلمة المرور يجب أن تكون 6 أحرف على الأقل"),
+        ])
+        .optional(),
 
     date_of_birth: z
         .string()

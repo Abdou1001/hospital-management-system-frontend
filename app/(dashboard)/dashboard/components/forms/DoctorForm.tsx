@@ -167,7 +167,7 @@ export default function DoctorForm({
                     name="full_name"
                     render={({field}) => (
                         <FormItem>
-                            <FormLabel>اسم الطبيب</FormLabel>
+                            <FormLabel>اسم الطبيب <span className="text-destructive">*</span></FormLabel>
                             <FormControl>
                                 <Input
                                     placeholder="مثال: د. أحمد محمد باوزير"
