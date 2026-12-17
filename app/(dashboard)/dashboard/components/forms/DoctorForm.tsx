@@ -1,8 +1,9 @@
 "use client";
 
 import {useState} from "react";
-import {useForm, useWatch} from "react-hook-form";
+import {FieldErrors, useForm, useWatch} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
+import {toast} from "sonner";
 import {useDepartments} from "@/hooks/departments/useDepartments";
 import {useObjectUrl} from "@/hooks/shared/useObjectUrl";
 import ImageUpload from "@/components/shared/image-upload/image-upload";
@@ -123,9 +124,27 @@ export default function DoctorForm({
     const handleFinalSave = () => {
         if (step !== 3 || loading) return;
 
-        void form.handleSubmit((values) => {
-            onSubmit(values, imageFile ?? undefined);
-        })();
+        void form.handleSubmit(
+            (values) => {
+                onSubmit(values, imageFile ?? undefined);
+            },
+            (errors: FieldErrors<DoctorFormValues>) => {
+                const hasStepThreeError = Boolean(errors.schedules);
+                const hasStepTwoError = Boolean(
+                    errors.bio ||
+                    errors.education ||
+                    errors.department_ids ||
+                    errors.years_exper ||
+                    errors.consultation_fee ||
+                    errors.discount_amount ||
+                    errors.notes ||
+                    errors.path_image,
+                );
+
+                setStep(hasStepThreeError ? 3 : hasStepTwoError ? 2 : 1);
+                toast.error("يرجى تصحيح الحقول المطلوبة قبل حفظ التعديلات");
+            },
+        )();
     };
 
     return (
