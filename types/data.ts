@@ -120,6 +120,10 @@ export interface AppointmentChartStatistics {
     استجابة API للرسم البياني
 ========================================== */
 export interface AppointmentChartResponse {
+    year: number;
+
+    month: number | null;
+
     // بيانات الرسم البياني
     results: AppointmentChartItem[];
 

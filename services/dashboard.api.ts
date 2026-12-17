@@ -9,10 +9,11 @@ export const statistics = async () => {
 };
 
 // AppointmentsChart
-export const appointmentsChart = async (year: number) => {
+export const appointmentsChart = async (year: number, month?: number) => {
     const {data} = await api.get("/dashboard/appointments-chart", {
         params: {
             year,
+            ...(month ? {month} : {}),
         },
     });
 

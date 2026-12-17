@@ -52,16 +52,25 @@ const months: Record<string, string> = {
     Dec: "ديسمبر",
 };
 
+const monthOptions = Object.values(months).map((label, index) => ({
+    value: (index + 1).toString(),
+    label,
+}));
+
 export default function AppointmentsChart() {
     const currentYear = new Date().getFullYear();
 
     const [year, setYear] = useState(currentYear.toString());
+    const [month, setMonth] = useState("all");
 
-    const years = Array.from({length: currentYear - 2026 + 1}, (_, index) =>
-        (2026 + index).toString(),
+    const years = Array.from({length: currentYear - 2020 + 1}, (_, index) =>
+        (2020 + index).toString(),
     );
 
-    const {data, isLoading} = useAppointmentsChart(Number(year));
+    const {data, isLoading, isError} = useAppointmentsChart(
+        Number(year),
+        month === "all" ? undefined : Number(month),
+    );
 
 
     const chartData =
@@ -72,6 +81,7 @@ export default function AppointmentsChart() {
 
     const statistics = data?.statistics;
     const growth = statistics?.growth ?? 0;
+    const selectedMonthLabel = monthOptions.find((option) => option.value === month)?.label;
 
     return (
         <Card className="min-w-0">
@@ -80,27 +90,46 @@ export default function AppointmentsChart() {
                     <CardTitle className="text-base sm:text-lg">إحصائيات الحجوزات</CardTitle>
 
                     <CardDescription>
-                        عدد الحجوزات خلال آخر {chartData.length} أشهر
+                        {month === "all"
+                            ? `عدد الحجوزات خلال سنة ${year}`
+                            : `عدد الحجوزات خلال شهر ${selectedMonthLabel}`}
                     </CardDescription>
                 </div>
 
-                <Select value={year} onValueChange={setYear}>
-                    <SelectTrigger className="w-full sm:w-32">
-                        <SelectValue />
-                    </SelectTrigger>
+                <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+                    <Select value={year} onValueChange={setYear}>
+                        <SelectTrigger className="w-full sm:w-28" aria-label="اختيار السنة">
+                            <SelectValue />
+                        </SelectTrigger>
 
-                    <SelectContent>
-                        {years.map((year) => (
-                            <SelectItem key={year} value={year}>
-                                {year}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                        <SelectContent>
+                            {years.map((year) => (
+                                <SelectItem key={year} value={year}>
+                                    {year}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+
+                    <Select value={month} onValueChange={setMonth}>
+                        <SelectTrigger className="w-full sm:w-32" aria-label="اختيار الشهر">
+                            <SelectValue />
+                        </SelectTrigger>
+
+                        <SelectContent>
+                            <SelectItem value="all">كل الشهور</SelectItem>
+                            {monthOptions.map((option) => (
+                                <SelectItem key={option.value} value={option.value}>
+                                    {option.label}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
             </CardHeader>
 
             <CardContent>
-                {isLoading ? <div className="h-[240px] w-full animate-pulse rounded-md bg-muted sm:h-[320px]" /> : <ChartContainer
+                {isLoading ? <div className="h-[240px] w-full animate-pulse rounded-md bg-muted sm:h-[320px]" /> : isError ? <div className="flex h-[240px] items-center justify-center rounded-md border border-destructive/30 bg-destructive/5 text-sm text-destructive sm:h-[320px]">تعذر جلب بيانات الرسم البياني.</div> : <ChartContainer
                     config={chartConfig}
                     className="h-[240px] w-full sm:h-[320px]">
                     <AreaChart data={chartData} accessibilityLayer>
@@ -141,9 +170,11 @@ export default function AppointmentsChart() {
 
                         <Area
                             dataKey="total"
-                            type="natural"
+                            type="monotone"
                             stroke="var(--color-total)"
                             strokeWidth={3}
+                            dot={{r: 4, fill: "var(--color-total)", strokeWidth: 0}}
+                            activeDot={{r: 6}}
                             fill="url(#fillAppointments)"
                             fillOpacity={1}
                         />
