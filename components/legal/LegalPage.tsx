@@ -12,6 +12,7 @@ const navigation = [
     {href: "/about", label: "من نحن"},
     {href: "/privacy-policy", label: "سياسة الخصوصية"},
     {href: "/terms-of-use", label: "شروط الاستخدام"},
+    {href: "/delete-account", label: "حذف الحساب"},
 ];
 
 function LegalSectionContent({section}: {section: LegalSection}) {
@@ -28,6 +29,7 @@ function LegalSectionContent({section}: {section: LegalSection}) {
             {section.paragraphs?.map((paragraph, index) => (
                 <p key={index} className="mb-3 text-base leading-8 text-muted-foreground">{paragraph}</p>
             ))}
+            {section.deletionLink && <Link className="text-primary underline" href="/delete-account">حذف الحساب</Link>}
             {section.bullets ? (
                 <ul className="space-y-2 pr-5 text-base leading-8 text-muted-foreground marker:text-primary">
                     {section.bullets.map((bullet, index) => <li key={index}>{bullet}</li>)}

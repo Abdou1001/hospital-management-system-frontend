@@ -26,6 +26,7 @@ export default function AuthLayout({children}: {children: React.ReactNode}) {
                         className="transition-colors hover:text-black hover:underline">
                         سياسة الاستخدام
                     </Link>
+                    <Link href="/delete-account" className="hover:underline">حذف الحساب</Link>
                 </div>
             </footer>
         </main>
