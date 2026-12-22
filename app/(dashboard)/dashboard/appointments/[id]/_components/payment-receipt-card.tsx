@@ -38,6 +38,8 @@ export default function PaymentReceiptCard({appointment}: Props) {
                     <DialogTrigger asChild>
                         <div className="group relative mx-auto h-[450px] w-full cursor-zoom-in overflow-hidden rounded-xl border">
                             <Image
+                                unoptimized
+                                referrerPolicy="no-referrer"
                                 src={appointment.payment_receipt}
                                 alt="Payment Receipt"
                                 fill
@@ -56,6 +58,8 @@ export default function PaymentReceiptCard({appointment}: Props) {
                     <DialogContent className="h-[95vh] w-[95vw] max-w-7xl p-2">
                         <div className="relative h-full w-full">
                             <Image
+                                unoptimized
+                                referrerPolicy="no-referrer"
                                 src={appointment.payment_receipt}
                                 alt="Payment Receipt"
                                 fill

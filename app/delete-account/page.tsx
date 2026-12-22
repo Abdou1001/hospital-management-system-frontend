@@ -5,7 +5,7 @@ import {deletionConditions, deletionNotice} from "@/content/account-deletion";
 import DeleteAccountForm from "./DeleteAccountForm";
 
 export const metadata: Metadata = {
-    title: "حذف حسابك في تطبيق مستشفى حضرموت",
+    title: "حذف حسابك في تطبيق مستشفى حضرموت الحديث",
     description: "حذف حساب المريض بعد التحقق من الهوية ومعرفة ما يحدث للحجوزات وسندات الدفع.",
 };
 
@@ -14,14 +14,14 @@ export default function DeleteAccountPage() {
         <div className="min-h-screen bg-background text-foreground">
             <header className="border-b bg-card">
                 <div className="mx-auto flex max-w-5xl items-center gap-3 px-5 py-3 font-bold">
-                    <Image src="/hospital_logo.png" alt="شعار مستشفى حضرموت" width={48} height={48} priority />
-                    مستشفى حضرموت
+                    <Image src="/hospital_logo.png" alt="شعار مستشفى حضرموت الحديث" width={48} height={48} priority />
+                    مستشفى حضرموت الحديث
                 </div>
             </header>
             <main className="mx-auto max-w-5xl px-5 py-10 sm:py-16">
-                <h1 className="text-2xl font-bold leading-relaxed sm:text-3xl">حذف حسابك في تطبيق مستشفى حضرموت</h1>
+                <h1 className="text-2xl font-bold leading-relaxed sm:text-3xl">حذف حسابك في تطبيق مستشفى حضرموت الحديث</h1>
                 <p className="mt-3 max-w-3xl leading-8 text-muted-foreground">
-                    يمكنك حذف حسابك في تطبيق مستشفى حضرموت من خلال هذه الصفحة دون الحاجة إلى تثبيت التطبيق. يرجى إدخال بيانات حسابك للتحقق من هويتك قبل تنفيذ عملية الحذف.
+                    يمكنك حذف حسابك في تطبيق مستشفى حضرموت الحديث من خلال هذه الصفحة دون الحاجة إلى تثبيت التطبيق. يرجى إدخال بيانات حسابك للتحقق من هويتك قبل تنفيذ عملية الحذف.
                 </p>
                 <div className="mt-9 grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
                     <section className="space-y-4 leading-8">

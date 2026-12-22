@@ -47,9 +47,9 @@ export default function LegalPage({page}: LegalPageProps) {
         <div className="min-h-screen bg-background text-foreground">
             <header className="border-b bg-card/95">
                 <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
-                    <Link href="/about" className="flex items-center gap-3" aria-label="مستشفى حضرموت">
-                        <Image src="/hospital_logo.png" alt="شعار مستشفى حضرموت" width={44} height={44} className="size-11 object-contain" priority />
-                        <span className="font-bold">مستشفى حضرموت</span>
+                    <Link href="/about" className="flex items-center gap-3" aria-label="مستشفى حضرموت الحديث">
+                        <Image src="/hospital_logo.png" alt="شعار مستشفى حضرموت الحديث" width={44} height={44} className="size-11 object-contain" priority />
+                        <span className="font-bold">مستشفى حضرموت الحديث</span>
                     </Link>
                     <nav aria-label="روابط الصفحات القانونية" className="hidden items-center gap-4 text-sm text-muted-foreground sm:flex">
                         {navigation.map((item) => <Link key={item.href} href={item.href} className="transition-colors hover:text-foreground">{item.label}</Link>)}
@@ -71,7 +71,7 @@ export default function LegalPage({page}: LegalPageProps) {
 
             <footer className="border-t bg-card">
                 <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:px-6">
-                    <span>© {new Date().getFullYear()} مستشفى حضرموت</span>
+                    <span>© {new Date().getFullYear()} مستشفى حضرموت الحديث</span>
                     <nav aria-label="روابط التذييل" className="flex flex-wrap justify-center gap-x-4 gap-y-2">
                         {navigation.map((item) => <Link key={item.href} href={item.href} className="hover:text-foreground">{item.label}</Link>)}
                     </nav>
